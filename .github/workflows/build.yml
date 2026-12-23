@@ -23,7 +23,8 @@ jobs:
         run: |
           unzip -o mozguz-android.zip -d app
           cd app
-          sed -i 's/charset-normalizer/charset-normalizer==3.3.2/' buildozer.spec
+          echo "charset-normalizer==3.3.2" > /tmp/limits.txt
+          export PIP_CONSTRAINT=/tmp/limits.txt
           buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
